@@ -1,0 +1,108 @@
+﻿navbar:
+  # 为空则使用站点 title
+  blog_title: ""
+
+# 橘粉配色
+color:
+  # 页面背景：极浅的暖粉
+  body_bg_color: "#FFF7F4"
+  body_bg_color_dark: "#1C1513"
+
+  # 顶部导航：珊瑚橘
+  navbar_bg_color: "#E4685A"
+  navbar_bg_color_dark: "#2E1D1A"
+  navbar_text_color: "#FFFFFF"
+  navbar_text_color_dark: "#F3E4E0"
+
+  # 副标题
+  subtitle_color: "#FFEDE8"
+  subtitle_color_dark: "#D8C4BF"
+
+  # 正文与次级文字
+  text_color: "#3C4858"
+  text_color_dark: "#C9C2C0"
+  sec_text_color: "#8B7A75"
+  sec_text_color_dark: "#A79F9C"
+
+  # 卡片面板
+  board_color: "#FFFFFF"
+  board_color_dark: "#2A2020"
+
+  # 文章文字
+  post_text_color: "#2C3E50"
+  post_text_color_dark: "#C9C2C0"
+  post_heading_color: "#1A202C"
+  post_heading_color_dark: "#C9C2C0"
+
+  # 链接
+  post_link_color: "#D9584A"
+  post_link_color_dark: "#FF9A87"
+  link_hover_color: "#F08573"
+  link_hover_color_dark: "#FFB3A3"
+  link_hover_bg_color: "#FFF1EC"
+  link_hover_bg_color_dark: "#3D2A26"
+
+  # 分隔线
+  line_color: "#F5E2DC"
+  line_color_dark: "#4A3632"
+
+  # 滚动条
+  scrollbar_color: "#E5C8C1"
+  scrollbar_color_dark: "#6B5651"
+  scrollbar_hover_color: "#D6B3AB"
+  scrollbar_hover_color_dark: "#8A726C"
+
+  # 按钮
+  button_bg_color: "transparent"
+  button_bg_color_dark: "transparent"
+  button_hover_bg_color: "#FDEEE9"
+  button_hover_bg_color_dark: "#4A332E"
+
+# 首页/各页头图
+index:
+  banner_img: /img/banner-peach.svg
+  banner_mask_alpha: 0.12
+  slogan:
+    enable: true
+    text: "记录技术与生活"
+
+post:
+  banner_img: /img/banner-peach.svg
+  comments:
+    enable: true
+    type: giscus
+archive:
+  banner_img: /img/banner-peach.svg
+category:
+  banner_img: /img/banner-peach.svg
+tag:
+  banner_img: /img/banner-peach.svg
+about:
+  banner_img: /img/banner-peach.svg
+  avatar: /img/avatar-cat.jpg
+  name: "dasf2-bit"
+  intro: "记录技术与生活"
+page:
+  banner_img: /img/banner-peach.svg
+page404:
+  banner_img: /img/banner-peach.svg
+links:
+  banner_img: /img/banner-peach.svg
+
+# 评论：Giscus（基于 GitHub Discussions）
+giscus:
+  repo: dasf2-bit/dasf2-bit.github.io
+  repo-id: R_kgDOV9r6UQ
+  category: General
+  category-id: DIC_kwDOV9r6Uc4DMExh
+  theme-light: light
+  theme-dark: dark
+  mapping: pathname
+  reactions-enabled: 1
+  emit-metadata: 0
+  input-position: top
+  lang: zh-CN
+
+# 页脚
+footer:
+  content: '<span>© 2026 dasf2-bit</span> · 建站于 2026-11-27 · <a href="https://hexo.io" target="_blank" rel="nofollow noopener">Hexo</a> · <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener">Fluid</a>'

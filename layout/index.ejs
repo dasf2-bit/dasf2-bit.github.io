@@ -1,0 +1,138 @@
+<%
+if (theme.index.slogan.enable) {
+  page.subtitle = theme.index.slogan.text || config.subtitle || ''
+}
+page.banner_img = theme.index.banner_img
+page.banner_img_height = theme.index.banner_img_height
+page.banner_mask_alpha = theme.index.banner_mask_alpha
+%>
+
+<h1 style="display: none"><%= config.title %></h1>
+
+<style>
+  .profile-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 0 auto 22px;
+    max-width: 1000px;
+    box-shadow: 0 2px 14px rgba(228, 104, 90, 0.12);
+    border: 1px solid #F5E2DC;
+  }
+  .profile-avatar {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #FFD2BC;
+    flex: 0 0 auto;
+  }
+  .profile-main { flex: 1 1 240px; min-width: 0; }
+  .profile-name {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: #2C3E50;
+    margin-bottom: 4px;
+  }
+  .profile-intro {
+    font-size: 0.92rem;
+    color: #8B7A75;
+    line-height: 1.5;
+  }
+  .profile-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .profile-links a {
+    display: inline-block;
+    font-size: 0.86rem;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #E4685A;
+    color: #fff !important;
+    text-decoration: none !important;
+    transition: background 0.2s ease;
+  }
+  .profile-links a:hover { background: #F08573; }
+  html[data-user-color-scheme="dark"] .profile-card {
+    background: #2A2020;
+    border-color: #4A3632;
+    box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  }
+  html[data-user-color-scheme="dark"] .profile-name { color: #F3E4E0; }
+  html[data-user-color-scheme="dark"] .profile-intro { color: #A79F9C; }
+  @media (max-width: 575px) {
+    .profile-card { padding: 16px; gap: 14px; }
+    .profile-avatar { width: 60px; height: 60px; }
+  }
+</style>
+
+<div class="profile-card">
+  <img class="profile-avatar" src="<%= url_for(theme.about.avatar || '/img/avatar-cat.jpg') %>" alt="avatar">
+  <div class="profile-main">
+    <div class="profile-name"><%= theme.about.name || config.author %></div>
+    <div class="profile-intro"><%= theme.about.intro || config.subtitle || '' %></div>
+  </div>
+  <div class="profile-links">
+    <a href="https://github.com/dasf2-bit" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="<%= url_for('/about/') %>">关于我</a>
+  </div>
+</div>
+
+<% page.posts.each(function (post) { %>
+  <div class="row mx-auto index-card">
+    <% var post_url = url_for(post.path), index_img = post.index_img || theme.post.default_index_img %>
+    <% if (index_img) { %>
+      <div class="col-12 col-md-4 m-auto index-img">
+        <a href="<%= post_url %>" target="<%- theme.index.post_url_target %>">
+          <img src="<%= url_for(index_img) %>" alt="<%= post.title %>">
+        </a>
+      </div>
+    <% } %>
+    <article class="col-12 col-md-<%= index_img ? '8' : '12' %> mx-auto index-info">
+      <h2 class="index-header">
+        <% if (theme.index.post_sticky && theme.index.post_sticky.enable && post.sticky > 0) { %>
+          <i class="index-pin <%= theme.index.post_sticky && theme.index.post_sticky.icon %>" title="Pin on top"></i>
+        <% } %>
+        <a href="<%= post_url %>" target="<%- theme.index.post_url_target %>">
+          <%= post.title %>
+        </a>
+      </h2>
+
+      <% var excerpt = post.description || post.excerpt || (theme.index.auto_excerpt.enable && !post.encrypt && post.content) %>
+      <a class="index-excerpt <%= index_img ? '' : 'index-excerpt__noimg' %>" href="<%= post_url %>" target="<%- theme.index.post_url_target %>">
+        <div>
+          <%- strip_html(excerpt).substring(0, 200).trim().replace(/\n/g, ' ') %>
+        </div>
+      </a>
+
+      <div class="index-btm post-metas">
+        <% if (theme.index.post_meta.date) { %>
+          <div class="post-meta mr-3">
+            <i class="iconfont icon-date"></i>
+            <time datetime="<%= full_date(post.date, 'YYYY-MM-DD HH:mm') %>" pubdate>
+              <%- date(post.date, config.date_format) %>
+            </time>
+          </div>
+        <% } %>
+        <% if (theme.index.post_meta.category && post.categories.length > 0) { %>
+          <div class="post-meta mr-3 d-flex align-items-center">
+            <i class="iconfont icon-category"></i>
+            <%- partial('_partials/category-chains', { categories: post.categories, limit: 1 }) %>
+          </div>
+        <% } %>
+        <% if (theme.index.post_meta.tag && post.tags.length > 0) { %>
+          <div class="post-meta">
+            <i class="iconfont icon-tags"></i>
+            <% post.tags.each(function(tag){ %>
+              <a href="<%= url_for(tag.path) %>">#<%- tag.name %></a>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+    </article>
+  </div>
+<% }) %>
+
+<%- partial('_partials/paginator') %>
